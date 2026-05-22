@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal e-Rapor - SMPN 1 Manonjaya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for Modern Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, .font-jakarta {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .bg-glass-dark {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glow-blue {
+            box-shadow: 0 0 30px -5px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-glass dark:bg-glass-dark transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 dark:bg-blue-500 text-white p-2 rounded-xl shadow-md flex items-center justify-center">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-md sm:text-lg tracking-tight text-blue-900 dark:text-blue-400">SMPN 1 MANONJAYA</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 -mt-1 font-medium">Portal Layanan e-Rapor Digital</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle -->
+                <button id="themeToggleBtn" class="p-2 text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all" title="Ubah Mode Layar">
+                    <i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i>
+                </button>
+                <!-- Operator Config Trigger Button -->
+                <button id="openConfigBtn" class="flex items-center space-x-1.5 bg-slate-950 text-white dark:bg-slate-100 dark:text-slate-950 px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:opacity-90 transition-all shadow-sm">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Setelan Operator</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        
+        <!-- Hero & Welcome Section -->
+        <section class="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24">
+            <!-- Decorative Background Glows -->
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl -z-10 dark:bg-blue-500/10"></div>
+            <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-cyan-400/20 rounded-full blur-3xl -z-10 dark:bg-cyan-500/10"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/30 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Tahun Ajaran Aktif: 2025/2026
+                </span>
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight mb-4">
+                    Pusat Akses e-Rapor & Panduan Guru
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+                    Selamat datang Bapak/Ibu Guru SMPN 1 Manonjaya. Silakan pilih jalur koneksi di bawah ini untuk mulai mengisi e-Rapor secara efisien.
+                </p>
+
+                <!-- RAPOR LINKS CONTAINER (THE MAIN BUTTONS) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mt-6">
+                    <!-- Link Lokal -->
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 transition-all hover:shadow-xl hover:-translate-y-1 relative group overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1.5 bg-blue-600"></div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 p-3 rounded-xl">
+                                <i data-lucide="wifi" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                    Akses Jaringan Sekolah (Lokal)
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    Wajib terhubung ke Wi-Fi sekolah. Respon akses sangat cepat tanpa kuota internet luar.
+                                </p>
+                                <a id="localLinkBtn" href="http://192.168.1.100:8080" target="_blank" class="inline-flex items-center gap-1.5 mt-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-md shadow-blue-500/10 transition-all">
+                                    Hubungkan Sekarang
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Link Online/Hosting -->
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 transition-all hover:shadow-xl hover:-translate-y-1 relative group overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1.5 bg-purple-600"></div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 p-3 rounded-xl">
+                                <i data-lucide="globe" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                    Akses Luar Sekolah (Internet)
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    Gunakan tautan ini jika Bapak/Ibu mengisi dari rumah atau menggunakan paket data mandiri.
+                                </p>
+                                <a id="onlineLinkBtn" href="https://erapor.smpn1manonjaya.sch.id" target="_blank" class="inline-flex items-center gap-1.5 mt-4 bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-md shadow-purple-500/10 transition-all">
+                                    Hubungkan Sekarang
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Information -->
+                <div class="max-w-3xl mx-auto mt-6 bg-amber-50 border border-amber-200/80 dark:bg-amber-950/20 dark:border-amber-800/50 rounded-xl p-4 text-left flex items-start space-x-3">
+                    <i data-lucide="alert-circle" class="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <span class="font-bold text-amber-800 dark:text-amber-300 text-sm">Tips Penting:</span>
+                        <p class="text-xs text-amber-700 dark:text-amber-400 mt-0.5">
+                            Jika akses luar sekolah (Internet) terasa lambat di jam kerja, disarankan menggunakan jaringan lokal saat Anda sedang berada di lingkungan sekolah untuk kestabilan server yang optimal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide Progress / Alur Pengisian -->
+        <section class="bg-white dark:bg-slate-800/50 py-16 border-y border-slate-200/80 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold text-slate-950 dark:text-white">Alur Pengisian e-Rapor</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2">Ikuti 5 langkah mudah berikut demi keselarasan data dan kemudahan pelaporan</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+                    <!-- Step 1 -->
+                    <div class="relative bg-slate-50 dark:bg-slate-800 p-5 rounded-2xl border border-slate-100 dark:border-slate-700 transition-all hover:shadow-md">
+                        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center mb-4">1</div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-md">Login Akun</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Gunakan Username NIP/Nama dan Password bawaan dari Operator.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative bg-slate-50 dark:bg-slate-800 p-5 rounded-2xl border border-slate-100 dark:border-slate-700 transition-all hover:shadow-md">
+                        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center mb-4">2</div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-md">Cek Mapel & Siswa</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Periksa kebenaran kelas, nama siswa, dan mata pelajaran yang Anda ampu.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative bg-slate-50 dark:bg-slate-800 p-5 rounded-2xl border border-slate-100 dark:border-slate-700 transition-all hover:shadow-md">
+                        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center mb-4">3</div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-md">Input & Impor Nilai</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Unduh format Excel, lakukan input nilai, lalu unggah kembali berkas tersebut.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="relative bg-slate-50 dark:bg-slate-800 p-5 rounded-2xl border border-slate-100 dark:border-slate-700 transition-all hover:shadow-md">
+                        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center mb-4">4</div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-md">Kirim Nilai</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Wajib mengeklik tombol 'Kirim Nilai' agar tersimpan permanen di server pusat.</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="relative bg-slate-50 dark:bg-slate-800 p-5 rounded-2xl border border-slate-100 dark:border-slate-700 transition-all hover:shadow-md">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center mb-4">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-md">Selesai</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Konfirmasi ke Wali Kelas untuk penarikan nilai rapor kelas.</p>
+                    </div>
+                </div>
+
+                <!-- Buku Panduan & Juknis Download Area -->
+                <div class="mt-12 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-6 md:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <h3 class="font-bold text-xl md:text-2xl font-jakarta">Butuh Buku Panduan Lengkap?</h3>
+                        <p class="text-sm text-blue-100 mt-1">Kami menyediakan PDF langkah-langkah pengisian beserta cara olah nilai Kurikulum Merdeka.</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a id="bookletDownloadBtn" href="#" target="_blank" class="bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm px-5 py-3 rounded-xl transition-all shadow-md inline-flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Unduh Juknis e-Rapor
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Search & Help Center -->
+        <section class="py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-slate-950 dark:text-white">Ada Masalah Pengisian?</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2">Ketik kendala Anda atau cari solusi cepat dari pertanyaan yang paling sering diajukan di bawah.</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative max-w-xl mx-auto mb-8">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5"></i>
+                    <input type="text" id="faqSearchInput" placeholder="Ketik kata kunci (misal: 'login', 'gagal', 'excel')..." class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl pl-12 pr-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-all shadow-sm">
+                </div>
+
+                <!-- FAQ List -->
+                <div id="faqContainer" class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 p-5 transition-all" data-keywords="login gagal password salah">
+                        <button class="faq-trigger w-full flex items-center justify-between text-left">
+                            <span class="font-bold text-slate-900 dark:text-white text-md">Bagaimana jika salah password atau gagal login?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Pastikan Anda menggunakan huruf kapital yang tepat (password bersifat sensitif). Jika Anda benar-benar lupa atau akun terkunci, silakan klik tombol hubungi operator sekolah di bawah halaman ini untuk dilakukan reset password.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 p-5 transition-all" data-keywords="excel error unggah upload berkas format">
+                        <button class="faq-trigger w-full flex items-center justify-between text-left">
+                            <span class="font-bold text-slate-900 dark:text-white text-md">Kenapa format Excel gagal diunggah (upload)?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Sistem e-Rapor memiliki sistem proteksi ketat. Harap pastikan Anda tidak mengubah struktur baris, kolom, atau nama lembar (sheet) di dalam berkas Excel yang diunduh dari aplikasi. Jangan pula menyimpan kembali file tersebut dengan format yang berbeda.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 p-5 transition-all" data-keywords="siswa hilang nama salah dapo dapodik data">
+                        <button class="faq-trigger w-full flex items-center justify-between text-left">
+                            <span class="font-bold text-slate-900 dark:text-white text-md">Ada nama siswa yang tidak muncul atau salah ejaan?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Data siswa bersumber langsung dari server Dapodik Kemdikbudristek. Jika terdapat kesalahan data atau siswa yang belum masuk rombel, silakan kirim nama siswa beserta kelasnya ke Operator Sekolah agar dilakukan sinkronisasi data Dapodik terbaru.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 p-5 transition-all" data-keywords="cetak pdf wali kelas simpan kirim">
+                        <button class="faq-trigger w-full flex items-center justify-between text-left">
+                            <span class="font-bold text-slate-900 dark:text-white text-md">Apakah nilai otomatis masuk ke rapor wali kelas setelah disimpan?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Tidak otomatis langsung tampil di sisi cetak raport Wali Kelas. Anda harus mengeklik opsi <strong>Proses Simpan & Kirim Nilai</strong> terlebih dahulu di menu e-Rapor masing-masing guru mapel.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Empty State -->
+                <div id="faqEmptyState" class="hidden text-center py-8">
+                    <i data-lucide="info" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+                    <p class="text-sm text-slate-500">Kendala tidak ditemukan. Silakan konsultasi langsung dengan Operator Sekolah.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Operator Banner -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-20">
+            <div class="bg-blue-50 border border-blue-100 dark:bg-slate-800 dark:border-slate-700 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="headset" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-lg">Masih Mengalami Kendala Teknis?</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Hubungi Helpdesk Operator e-Rapor SMPN 1 Manonjaya untuk panduan lebih lanjut.</p>
+                        <p class="text-xs text-blue-600 dark:text-blue-400 mt-1 font-semibold flex items-center gap-1">
+                            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                            Operator Aktif: <span id="opNameLabel">Nama Operator</span>
+                        </p>
+                    </div>
+                </div>
+                <a id="waContactBtn" href="https://wa.me/6281234567890?text=Halo%20Operator%20eRapor%20SMPN%201%20Manonjaya,%20saya%20mengalami%20kendala%20saat..." target="_blank" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-md inline-flex items-center justify-center gap-2">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    Hubungi via WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-2 text-white mb-4">
+                <i data-lucide="shield-check" class="w-6 h-6 text-blue-500"></i>
+                <span class="font-extrabold text-lg tracking-wider">SMPN 1 MANONJAYA</span>
+            </div>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">
+                Kec. Manonjaya, Kab. Tasikmalaya, Jawa Barat. Portal resmi pelayanan digital pendidikan dan administrasi sekolah.
+            </p>
+            <div class="border-t border-slate-900 mt-8 pt-8 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>&copy; 2026 SMPN 1 Manonjaya. All rights reserved.</p>
+                <p>Dikembangkan oleh Operator Sekolah SMPN 1 Manonjaya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SETELAN OPERATOR DRAWER / MODAL -->
+    <div id="configModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-700 transform transition-all">
+            <!-- Modal Header -->
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="sliders" class="w-5 h-5 text-blue-400"></i>
+                    <h3 class="font-bold text-md">Setelan Dinamis Operator</h3>
+                </div>
+                <button id="closeConfigBtn" class="text-slate-400 hover:text-white p-1 rounded-lg transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <form id="configForm" class="p-6 space-y-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    Sebagai Operator, Anda bisa memperbarui link dan info kontak di bawah ini. Data disimpan langsung di peramban (localStorage).
+                </p>
+
+                <!-- Input Nama Operator -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wide mb-1.5">Nama Operator Sekolah</label>
+                    <input type="text" id="inputOpName" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white" required>
+                </div>
+
+                <!-- Input No WA -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wide mb-1.5">Nomor WhatsApp (Gunakan Format Kode Negara 62)</label>
+                    <input type="text" id="inputOpWa" placeholder="Contoh: 6281234567890" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white" required>
+                </div>
+
+                <!-- Input Link Lokal -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wide mb-1.5">Link e-Rapor Lokal (Sekolah)</label>
+                    <input type="url" id="inputLocalLink" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white" required>
+                </div>
+
+                <!-- Input Link Hosting -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wide mb-1.5">Link e-Rapor Hosting (Online)</label>
+                    <input type="url" id="inputOnlineLink" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white" required>
+                </div>
+
+                <!-- Input Link Booklet / Panduan -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wide mb-1.5">Link Download Juknis (PDF/Drive)</label>
+                    <input type="url" id="inputBookletLink" placeholder="Masukkan link dokumen cloud Anda" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white" required>
+                </div>
+
+                <!-- Actions Buttons inside Modal -->
+                <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100 dark:border-slate-700">
+                    <button type="button" id="resetToDefaultBtn" class="px-4 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-xl transition-all">
+                        Reset Bawaan
+                    </button>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs font-bold rounded-xl shadow-md transition-all">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Dialog (Custom Notification - No Alert Browser) -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-2.5 transform translate-y-20 opacity-0 transition-all duration-300 border border-slate-800">
+        <i data-lucide="info" class="w-5 h-5 text-emerald-400" id="toastIcon"></i>
+        <p class="text-xs font-semibold" id="toastMessage">Perubahan berhasil disimpan!</p>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script>
+        // Default Configs
+        const DEFAULT_CONFIGS = {
+            opName: "Hendi Hermawan, S.Pd.",
+            opWa: "6285223344556",
+            localLink: "http://192.168.1.100:8080",
+            onlineLink: "https://erapor.smpn1manonjaya.sch.id",
+            bookletLink: "https://drive.google.com/file/d/1S6b_pT6XkZ5-9XgK2F6vXF_z5W7V9X/view?usp=sharing"
+        };
+
+        // DOM elements
+        const openConfigBtn = document.getElementById('openConfigBtn');
+        const closeConfigBtn = document.getElementById('closeConfigBtn');
+        const configModal = document.getElementById('configModal');
+        const configForm = document.getElementById('configForm');
+        const resetToDefaultBtn = document.getElementById('resetToDefaultBtn');
+
+        const localLinkBtn = document.getElementById('localLinkBtn');
+        const onlineLinkBtn = document.getElementById('onlineLinkBtn');
+        const bookletDownloadBtn = document.getElementById('bookletDownloadBtn');
+        const waContactBtn = document.getElementById('waContactBtn');
+        const opNameLabel = document.getElementById('opNameLabel');
+
+        const inputOpName = document.getElementById('inputOpName');
+        const inputOpWa = document.getElementById('inputOpWa');
+        const inputLocalLink = document.getElementById('inputLocalLink');
+        const inputOnlineLink = document.getElementById('inputOnlineLink');
+        const inputBookletLink = document.getElementById('inputBookletLink');
+
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const toastNotification = document.getElementById('toastNotification');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Initial Load Config
+        let activeConfigs = { ...DEFAULT_CONFIGS };
+
+        // Functions to load and apply configurations
+        function loadConfigs() {
+            const saved = localStorage.getItem('erapor_configs');
+            if (saved) {
+                try {
+                    activeConfigs = JSON.parse(saved);
+                } catch (e) {
+                    activeConfigs = { ...DEFAULT_CONFIGS };
+                }
+            } else {
+                activeConfigs = { ...DEFAULT_CONFIGS };
+            }
+            applyConfigs();
+        }
+
+        function applyConfigs() {
+            // Apply text and links to webpage
+            localLinkBtn.href = activeConfigs.localLink;
+            onlineLinkBtn.href = activeConfigs.onlineLink;
+            bookletDownloadBtn.href = activeConfigs.bookletLink;
+            opNameLabel.textContent = activeConfigs.opName;
+            
+            // Build WA Message
+            const encodedMsg = encodeURIComponent(`Halo Pak ${activeConfigs.opName} (Operator e-Rapor SMPN 1 Manonjaya), saya guru di SMPN 1 Manonjaya mengalami kendala teknis dalam pengisian e-Rapor. Mohon bantuannya.`);
+            waContactBtn.href = `https://wa.me/${activeConfigs.opWa}?text=${encodedMsg}`;
+
+            // Sync Forms values
+            inputOpName.value = activeConfigs.opName;
+            inputOpWa.value = activeConfigs.opWa;
+            inputLocalLink.value = activeConfigs.localLink;
+            inputOnlineLink.value = activeConfigs.onlineLink;
+            inputBookletLink.value = activeConfigs.bookletLink;
+        }
+
+        function saveConfigs(newConfigs) {
+            localStorage.setItem('erapor_configs', JSON.stringify(newConfigs));
+            activeConfigs = newConfigs;
+            applyConfigs();
+            showToast("Konfigurasi operator berhasil disimpan!");
+        }
+
+        // Custom Toast Notification instead of window.alert()
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toastNotification.classList.remove('translate-y-20', 'opacity-0');
+            toastNotification.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toastNotification.classList.remove('translate-y-0', 'opacity-100');
+                toastNotification.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Dark / Light Theme logic
+        function initTheme() {
+            const isDark = localStorage.getItem('dark_mode') === 'true' || 
+                           (!('dark_mode' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+            } else {
+                document.documentElement.classList.remove('dark');
+                themeIcon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDarkNow = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('dark_mode', isDarkNow);
+            
+            if (isDarkNow) {
+                themeIcon.setAttribute('data-lucide', 'sun');
+            } else {
+                themeIcon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+            showToast(isDarkNow ? "Beralih ke mode gelap" : "Beralih ke mode terang");
+        });
+
+        // Config Modal Interaction
+        openConfigBtn.addEventListener('click', () => {
+            configModal.classList.remove('hidden');
+        });
+
+        closeConfigBtn.addEventListener('click', () => {
+            configModal.classList.add('hidden');
+        });
+
+        // Hide Modal if click background
+        configModal.addEventListener('click', (e) => {
+            if (e.target === configModal) {
+                configModal.classList.add('hidden');
+            }
+        });
+
+        // Submit Form Configuration
+        configForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cleanWa = inputOpWa.value.replace(/[^0-9]/g, ''); // Ambil angka saja
+            const updated = {
+                opName: inputOpName.value,
+                opWa: cleanWa,
+                localLink: inputLocalLink.value,
+                onlineLink: inputOnlineLink.value,
+                bookletLink: inputBookletLink.value
+            };
+            saveConfigs(updated);
+            configModal.classList.add('hidden');
+        });
+
+        // Reset to default settings
+        resetToDefaultBtn.addEventListener('click', () => {
+            if(confirm("Apakah Anda yakin ingin mengembalikan pengaturan e-Rapor dan operator ke bawaan default?")) {
+                localStorage.removeItem('erapor_configs');
+                loadConfigs();
+                configModal.classList.add('hidden');
+                showToast("Pengaturan telah direset ke bawaan asli!");
+            }
+        });
+
+        // Search & FAQ Accordion Interaction
+        const faqItems = document.querySelectorAll('.faq-item');
+        const faqSearchInput = document.getElementById('faqSearchInput');
+        const faqEmptyState = document.getElementById('faqEmptyState');
+
+        // FAQ Toggle
+        faqItems.forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            const answer = item.querySelector('.faq-answer');
+            const icon = item.querySelector('.faq-trigger i');
+
+            trigger.addEventListener('click', () => {
+                const isOpen = !answer.classList.contains('hidden');
+                
+                // Close all other FAQs first for cleaner experience
+                faqItems.forEach(otherItem => {
+                    otherItem.querySelector('.faq-answer').classList.add('hidden');
+                    otherItem.querySelector('.faq-trigger i').style.transform = 'rotate(0deg)';
+                });
+
+                if (!isOpen) {
+                    answer.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    answer.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Live Search Filter for FAQs
+        faqSearchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            faqItems.forEach(item => {
+                const keywords = item.getAttribute('data-keywords').toLowerCase();
+                const question = item.querySelector('.faq-trigger span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+
+                if (keywords.includes(query) || question.includes(query) || answer.includes(query)) {
+                    item.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+
+            if (visibleCount === 0) {
+                faqEmptyState.classList.remove('hidden');
+            } else {
+                faqEmptyState.classList.add('hidden');
+            }
+        });
+
+        // Initialize Everything
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadConfigs();
+            initTheme();
+        });
+    </script>
+</body>
+</html>
